@@ -6,34 +6,23 @@ namespace InstagramSharp.Media;
 
 public class TMedia : IMedia
 {
-    private readonly IRestClient _instagramApi;
+    private readonly IRestClient _client;
 
-    public TMedia(IRestClient instagramApi)
-    {
-        _instagramApi = instagramApi;
-    }
+    public TMedia(IRestClient client) => _client = client;
 
-    public RestResponse<MediaData> Get(MediaGetRequest requestModel)
+    public RestResponse<MediaResponse> Get(MediaGetRequest requestModel)
     {
         var request = new RestRequest($"/{requestModel.MediaId}", Method.Get);
-
         if (!string.IsNullOrWhiteSpace(requestModel.Fields))
-        {
             request.AddQueryParameter("fields", requestModel.Fields);
-        }
-
-        return _instagramApi.Execute<MediaData>(request);
+        return _client.Execute<MediaResponse>(request);
     }
 
-    public RestResponse<MediaData> GetChildren(MediaChildrenGetRequest requestModel)
+    public RestResponse<MediaListResponse> List(MediaListRequest requestModel)
     {
-        var request = new RestRequest($"/{requestModel.MediaId}/children", Method.Get);
-
+        var request = new RestRequest($"/{requestModel.UserId}/media", Method.Get);
         if (!string.IsNullOrWhiteSpace(requestModel.Fields))
-        {
             request.AddQueryParameter("fields", requestModel.Fields);
-        }
-
-        return _instagramApi.Execute<MediaData>(request);
+        return _client.Execute<MediaListResponse>(request);
     }
 }

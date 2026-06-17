@@ -7,12 +7,13 @@ using InstagramSharp.Hashtags;
 using InstagramSharp.Stories;
 using InstagramSharp.Publishing;
 using InstagramSharp.Mentions;
+using InstagramSharp.Messaging;
 using InstagramSharp.BusinessDiscovery;
 using InstagramSharp.Authentication;
 
 namespace InstagramSharp;
 
-public class InstagramClient
+public class InstagramClient : IInstagramClient
 {
     public IUsers Users { get; }
     public IMedia Media { get; }
@@ -23,6 +24,7 @@ public class InstagramClient
     public IPublishing Publishing { get; }
     public IMentions Mentions { get; }
     public IBusinessDiscovery BusinessDiscovery { get; }
+    public IMessaging Messaging { get; }
 
     private readonly IRestClient _client;
     private readonly string _accessToken;
@@ -41,6 +43,7 @@ public class InstagramClient
         Publishing = new TPublishing(_client);
         Mentions = new TMentions(_client);
         BusinessDiscovery = new TBusinessDiscovery(_client);
+        Messaging = new TMessaging(_client);
     }
 
     private static IRestClient CreateRestClient(string accessToken)

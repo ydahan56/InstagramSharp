@@ -6,5 +6,5 @@ namespace InstagramSharp.BusinessDiscovery;
 
 public interface IBusinessDiscovery
 {
-    RestResponse<BusinessDiscoveryResponse> Get(BusinessDiscoveryGetRequest requestModel);
+    RestResponse<BusinessDiscoveryResponse> Get(BusinessDiscoveryRequest requestModel);
 }
