@@ -13,22 +13,39 @@ using InstagramSharp.Authentication;
 
 namespace InstagramSharp;
 
+/// <summary>
+/// Default implementation of <see cref="IInstagramClient"/>, providing access to all Instagram Graph API feature areas.
+/// </summary>
 public class InstagramClient : IInstagramClient
 {
+    /// <inheritdoc />
     public IUsers Users { get; }
+    /// <inheritdoc />
     public IMedia Media { get; }
+    /// <inheritdoc />
     public IComments Comments { get; }
+    /// <inheritdoc />
     public IInsights Insights { get; }
+    /// <inheritdoc />
     public IHashtags Hashtags { get; }
+    /// <inheritdoc />
     public IStories Stories { get; }
+    /// <inheritdoc />
     public IPublishing Publishing { get; }
+    /// <inheritdoc />
     public IMentions Mentions { get; }
+    /// <inheritdoc />
     public IBusinessDiscovery BusinessDiscovery { get; }
+    /// <inheritdoc />
     public IMessaging Messaging { get; }
 
     private readonly IRestClient _client;
     private readonly string _accessToken;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InstagramClient"/> class.
+    /// </summary>
+    /// <param name="accessToken">The access token used to authenticate requests to the Instagram Graph API.</param>
     public InstagramClient(string accessToken)
     {
         _accessToken = accessToken;
@@ -58,6 +75,7 @@ public class InstagramClient : IInstagramClient
         return client;
     }
 
+    /// <inheritdoc />
     public InstagramOAuth CreateInstagramOAuth(string appId, string appSecret, string redirectUri)
         => new InstagramOAuth(appId, appSecret, redirectUri);
 }

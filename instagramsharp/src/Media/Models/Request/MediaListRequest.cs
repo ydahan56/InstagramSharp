@@ -12,7 +12,18 @@ public class MediaListRequest
     /// </summary>
     public string Fields { get; set; } = "id,media_type,media_url,permalink,thumbnail_url,caption,timestamp,username";
 
+    /// <summary>
+    /// The maximum number of media items to return.
+    /// </summary>
     public int? Limit { get; set; }
+
+    /// <summary>
+    /// The pagination cursor for retrieving results before a given media item.
+    /// </summary>
     public string? Before { get; set; }
+
+    /// <summary>
+    /// The pagination cursor for retrieving results after a given media item.
+    /// </summary>
     public string? After { get; set; }
 }

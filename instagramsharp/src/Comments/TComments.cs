@@ -4,15 +4,23 @@ using InstagramSharp.Comments.Models.Response;
 
 namespace InstagramSharp.Comments
 {
+    /// <summary>
+    /// Default implementation of <see cref="IComments"/> that manages comments via the Instagram Graph API.
+    /// </summary>
     public class TComments : IComments
     {
         private readonly IRestClient _client;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TComments"/> class.
+        /// </summary>
+        /// <param name="client">The REST client used to execute requests against the Instagram Graph API.</param>
         public TComments(IRestClient client)
         {
             _client = client;
         }
 
+        /// <inheritdoc />
         public RestResponse<CommentCollection> List(CommentListRequest requestModel)
         {
             var request = new RestRequest(
@@ -35,6 +43,7 @@ namespace InstagramSharp.Comments
             return _client.Execute<CommentCollection>(request);
         }
 
+        /// <inheritdoc />
         public RestResponse<Comment> Get(CommentGetRequest requestModel)
         {
             var request = new RestRequest(
@@ -48,6 +57,7 @@ namespace InstagramSharp.Comments
             return _client.Execute<Comment>(request);
         }
 
+        /// <inheritdoc />
         public RestResponse<CreateCommentResponse> Create(
             CommentCreateRequest requestModel)
         {
@@ -62,6 +72,7 @@ namespace InstagramSharp.Comments
             return _client.Execute<CreateCommentResponse>(request);
         }
 
+        /// <inheritdoc />
         public RestResponse<CreateCommentResponse> Reply(
             CommentReplyRequest requestModel)
         {
@@ -76,6 +87,7 @@ namespace InstagramSharp.Comments
             return _client.Execute<CreateCommentResponse>(request);
         }
 
+        /// <inheritdoc />
         public RestResponse<CommentCollection> ListReplies(
             CommentRepliesRequest requestModel)
         {
@@ -86,6 +98,7 @@ namespace InstagramSharp.Comments
             return _client.Execute<CommentCollection>(request);
         }
 
+        /// <inheritdoc />
         public RestResponse Delete(CommentDeleteRequest requestModel)
         {
             var request = new RestRequest(

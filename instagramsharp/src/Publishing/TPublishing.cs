@@ -4,15 +4,23 @@ using InstagramSharp.Publishing.Models.Response;
 
 namespace InstagramSharp.Publishing;
 
+/// <summary>
+/// Default implementation of <see cref="IPublishing"/> that manages media publishing via the Instagram Graph API.
+/// </summary>
 public class TPublishing : IPublishing
 {
     private readonly IRestClient _instagramApi;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TPublishing"/> class.
+    /// </summary>
+    /// <param name="instagramApi">The REST client used to execute requests against the Instagram Graph API.</param>
     public TPublishing(IRestClient instagramApi)
     {
         _instagramApi = instagramApi;
     }
 
+    /// <inheritdoc />
     public RestResponse<ContainerCreateResponse> Create(ContainerCreateRequest requestModel)
     {
         var request = new RestRequest($"/{requestModel.UserId}/media", Method.Post);
@@ -50,6 +58,7 @@ public class TPublishing : IPublishing
         return _instagramApi.Execute<ContainerCreateResponse>(request);
     }
 
+    /// <inheritdoc />
     public RestResponse<PublishResponse> Publish(PublishRequest requestModel)
     {
         var request = new RestRequest($"/{requestModel.UserId}/media_publish", Method.Post);
@@ -57,6 +66,7 @@ public class TPublishing : IPublishing
         return _instagramApi.Execute<PublishResponse>(request);
     }
 
+    /// <inheritdoc />
     public RestResponse<ContainerStatusResponse> Get(ContainerStatusRequest requestModel)
     {
         var request = new RestRequest($"/{requestModel.ContainerId}", Method.Get);

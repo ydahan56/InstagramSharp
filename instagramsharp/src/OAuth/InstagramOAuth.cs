@@ -3,6 +3,10 @@ using RestSharp;
 
 namespace InstagramSharp.Authentication;
 
+/// <summary>
+/// Handles the Instagram OAuth authorization flow, including building authorization URLs,
+/// exchanging authorization codes for access tokens, and refreshing long-lived tokens.
+/// </summary>
 public class InstagramOAuth
 {
     private readonly string _appId;
@@ -12,6 +16,12 @@ public class InstagramOAuth
     private readonly IRestClient _apiClient;
     private readonly IRestClient _graphClient;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InstagramOAuth"/> class.
+    /// </summary>
+    /// <param name="appId">The Instagram app's client ID.</param>
+    /// <param name="appSecret">The Instagram app's client secret.</param>
+    /// <param name="redirectUri">The redirect URI registered with the Instagram app.</param>
     public InstagramOAuth(string appId, string appSecret, string redirectUri)
     {
         _appId = appId;
@@ -31,6 +41,12 @@ public class InstagramOAuth
         });
     }
 
+    /// <summary>
+    /// Builds the Instagram authorization URL that the user should be redirected to in order to grant permissions.
+    /// </summary>
+    /// <param name="scope">The comma-separated list of permission scopes to request.</param>
+    /// <param name="state">An optional opaque value used to maintain state between the request and callback.</param>
+    /// <returns>The fully constructed authorization URL.</returns>
     public string BuildAuthorizationUrl(string scope = "user_profile,user_media,user_insights", string? state = null)
     {
         var baseUrl = "https://api.instagram.com/oauth/authorize";
@@ -51,6 +67,13 @@ public class InstagramOAuth
         return $"{baseUrl}?{queryString}";
     }
 
+    /// <summary>
+    /// Exchanges an authorization code for a short-lived access token.
+    /// </summary>
+    /// <param name="code">The authorization code received from the OAuth redirect.</param>
+    /// <param name="ct">A token to cancel the asynchronous operation.</param>
+    /// <returns>The authentication response containing the access token and user ID.</returns>
+    /// <exception cref="AuthException">Thrown when the token exchange fails or no data is returned.</exception>
     public async Task<InstagramAuthResponse> ExchangeCodeForTokenAsync(string code, CancellationToken ct = default)
     {
         var request = new RestRequest("/oauth/access_token", Method.Post);
@@ -67,6 +90,13 @@ public class InstagramOAuth
         return response.Data ?? throw new AuthException("No auth data returned", response.Content);
     }
 
+    /// <summary>
+    /// Exchanges a short-lived access token for a long-lived access token.
+    /// </summary>
+    /// <param name="shortLivedToken">The short-lived access token to exchange.</param>
+    /// <param name="ct">A token to cancel the asynchronous operation.</param>
+    /// <returns>The response containing the long-lived access token.</returns>
+    /// <exception cref="AuthException">Thrown when the token exchange fails or no data is returned.</exception>
     public async Task<InstagramLongLivedTokenResponse> ExchangeShortLivedForLongLivedTokenAsync(
         string shortLivedToken,
         CancellationToken ct = default)
@@ -84,6 +114,13 @@ public class InstagramOAuth
         return response.Data ?? throw new AuthException("No long-lived token data returned", response.Content);
     }
 
+    /// <summary>
+    /// Refreshes a long-lived access token, extending its validity.
+    /// </summary>
+    /// <param name="longLivedToken">The long-lived access token to refresh.</param>
+    /// <param name="ct">A token to cancel the asynchronous operation.</param>
+    /// <returns>The response containing the refreshed long-lived access token.</returns>
+    /// <exception cref="AuthException">Thrown when the refresh fails or no data is returned.</exception>
     public async Task<InstagramLongLivedTokenResponse> RefreshLongLivedTokenAsync(
         string longLivedToken,
         CancellationToken ct = default)
@@ -100,6 +137,12 @@ public class InstagramOAuth
         return response.Data ?? throw new AuthException("No refreshed token data returned", response.Content);
     }
 
+    /// <summary>
+    /// Extracts the authorization code from a redirect URI returned by Instagram after user authorization.
+    /// </summary>
+    /// <param name="redirectUri">The full redirect URI containing the authorization code.</param>
+    /// <returns>The extracted authorization code.</returns>
+    /// <exception cref="AuthException">Thrown when no 'code' parameter is found in the redirect URI.</exception>
     public string ParseCodeFromRedirectUri(string redirectUri)
     {
         var uri = new Uri(redirectUri);
