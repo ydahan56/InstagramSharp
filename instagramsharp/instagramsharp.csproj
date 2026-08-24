@@ -22,7 +22,7 @@
     <FileVersion>1.0.1</FileVersion>
     <Description>A simple C# wrapper around Instagram's Graph API made for simplicity.</Description>
     <Copyright>Jonathan D.</Copyright>
-    <PackageProjectUrl>https://developers.facebook.com/documentation/business-messaging/whatsapp/overview</PackageProjectUrl>
+    <PackageProjectUrl>https://developers.facebook.com/documentation/instagram-platform/overview</PackageProjectUrl>
     <PackageIcon>Instagram_logo_2022.png</PackageIcon>
     <PackageTags>whatsapp, business-api, api</PackageTags>
     <Title>A cross-platform library for Instagram's Graph API made for simplicity</Title>
