@@ -17,10 +17,15 @@
   
     <!-- Optional: Links the package to a specific commit during packing -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <Version>1.0.1</Version>
+    <Version>1.0.3</Version>
     <AssemblyVersion>1.0.1</AssemblyVersion>
     <FileVersion>1.0.1</FileVersion>
     <Description>A simple C# wrapper around Instagram's Graph API made for simplicity.</Description>
+    <Copyright>Jonathan D.</Copyright>
+    <PackageProjectUrl>https://developers.facebook.com/documentation/business-messaging/whatsapp/overview</PackageProjectUrl>
+    <PackageIcon>Instagram_logo_2022.png</PackageIcon>
+    <PackageTags>whatsapp, business-api, api</PackageTags>
+    <Title>A cross-platform library for Instagram's Graph API made for simplicity</Title>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,6 +33,13 @@
     <PackageReference Include="Nito.AsyncEx.Context" Version="5.1.2" />
     <PackageReference Include="RestSharp" Version="114.0.1-alpha.0.4" />
     <PackageReference Include="SimpleInjector" Version="5.5.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Instagram_logo_2022.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
   </ItemGroup>
 
 </Project>
